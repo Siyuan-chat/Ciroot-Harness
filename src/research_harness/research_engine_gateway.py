@@ -15,7 +15,7 @@ from .provider_profiles import validate_profile
 from .research_engines import resolve_engine_citations, run_engine
 
 
-def _engine_provider_request(rpc, runtime):
+def _engine_provider_request(rpc, runtime, task=None):
     """Build an API request from PaperQA's messages without imposing task JSON schema."""
     config = runtime["model_api"]
     profile = validate_profile(config)
@@ -31,6 +31,15 @@ def _engine_provider_request(rpc, runtime):
         if not isinstance(item, dict) or item.get("role") not in {"system", "user", "assistant"} or not isinstance(item.get("content"), str):
             raise InvestigationError("RH_ENGINE_RPC", "PaperQA model messages have an unsupported shape")
         normalized.append({"role": item["role"], "content": item["content"]})
+    if task is not None:
+        from .skills import get_skill_catalog
+        guidance = get_skill_catalog().prompt_guidance(task)
+        if guidance:
+            system = next((item for item in normalized if item["role"] == "system"), None)
+            if system is None:
+                normalized.insert(0, {"role": "system", "content": guidance.strip()})
+            else:
+                system["content"] += guidance
     endpoint = profile["endpoint"]
     requested_tokens = request.get("max_output_tokens", config["max_output_tokens"])
     if type(requested_tokens) is not int or requested_tokens < 1:
@@ -199,7 +208,7 @@ def run_storm_task(service, run_id, task, *, post=requests.post):
             return {"outcome":"accepted","result":rows,"core_call_id":call_id,"usage":{"kind":"retrieval","items":len(rows)}}
         if rpc["op"] != "model_call": raise InvestigationError("RH_ENGINE_RPC", "unsupported STORM capability")
         call_id = service.reserve_engine_model_call(lease, rpc["request_id"], "model_call", rpc["purpose"])
-        endpoint, headers, body = _engine_provider_request(rpc, runtime)
+        endpoint, headers, body = _engine_provider_request(rpc, runtime, task)
         service.prepare_model_call(call_id, body, service.engine_context(run_id, task, rpc, api_profile, auth)); service.mark_model_call_dispatching(call_id)
         try:
             response = post(endpoint, headers=headers, json=body, timeout=api_profile["timeout_seconds"], allow_redirects=False)
@@ -291,7 +300,7 @@ def run_research_engine_task(service, run_id, task, *, post=requests.post):
                 service.record_model_response(call_id, raw)
                 service.finish_model_call(call_id, "accepted", {"kind": "embedding", "items": len(vectors)})
                 return {"outcome": "accepted", "result": vectors, "core_call_id": call_id, "usage": {"kind": "embedding"}}
-            endpoint, headers, body = _engine_provider_request(rpc, runtime)
+            endpoint, headers, body = _engine_provider_request(rpc, runtime, task)
             # Persist the complete application-layer provider JSON body before dispatch;
             # authorization headers and secret values are never captured.
             service.prepare_model_call(call_id, body, service.engine_context(run_id, task, rpc, api_profile, authorization))

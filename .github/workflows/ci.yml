@@ -56,7 +56,8 @@ jobs:
             tests/test_provider_profiles.py \
             tests/test_investigation_context.py \
             tests/test_investigation_report_data.py \
-            tests/test_golden_demo.py
+            tests/test_golden_demo.py \
+            tests/test_patent_skills_integration.py
 
   integration-offline-smoke:
     name: Offline protocol, source and deployment checks
