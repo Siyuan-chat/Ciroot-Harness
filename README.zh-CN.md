@@ -212,3 +212,5 @@ API key、私有原文、运行工作区和模型缓存应保持在 Git 仓库�
 ## License
 
 本项目采用 [Apache License 2.0](LICENSE)。
+
+专利方法：[20 项专利技能及 agent 接入说明](docs/PATENT_SKILLS.md)。

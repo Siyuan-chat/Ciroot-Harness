@@ -1953,6 +1953,19 @@ def create_app(workspace: str | Path, *, static_dir: str | Path | None = None, t
                 return pack({"item": help_library.read(payload.get("source_id"))})
             except (ValueError, KeyError) as exc:
                 raise HTTPException(404, "RH_GUI_HELP_NOT_FOUND: help passage is unavailable") from exc
+        if action == "skills.list":
+            if payload:
+                raise HTTPException(400, "RH_GUI_SKILLS_INPUT: skills list payload must be empty")
+            from research_harness.skills import get_skill_catalog
+            return pack({"items": get_skill_catalog().list()})
+        if action == "skills.read":
+            if set(payload) - {"skill_id", "resource"} or not isinstance(payload.get("skill_id"), str):
+                raise HTTPException(400, "RH_GUI_SKILLS_INPUT: skill_id and optional resource are required")
+            try:
+                from research_harness.skills import get_skill_catalog
+                return pack({"item": get_skill_catalog().read(payload["skill_id"], payload.get("resource", "SKILL.md"))})
+            except KeyError as exc:
+                raise HTTPException(404, "RH_GUI_SKILLS_NOT_FOUND: bundled skill resource is unavailable") from exc
         external_actions = {"conversation.list_pending", "conversation.claim", "conversation.context", "conversation.progress", "conversation.reply", "conversation.ack"}
         if action in external_actions:
             conversation_id = payload.get("conversation_id")

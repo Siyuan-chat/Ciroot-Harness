@@ -5,7 +5,7 @@ from typing import Any
 from .control import ControlClient
 from .help import SYSTEM_PROMPT
 
-READ_ACTIONS = {"workspace.list", "library.list", "collection.list", "run.status", "run.tasks", "queue.list", "queue.detail", "evidence.read", "report.read", "help.search", "help.read"}
+READ_ACTIONS = {"workspace.list", "library.list", "collection.list", "run.status", "run.tasks", "queue.list", "queue.detail", "evidence.read", "report.read", "help.search", "help.read", "skills.list", "skills.read"}
 
 class ManagedControlMCP:
     def __init__(self, descriptor: str) -> None: self.client = ControlClient(descriptor)

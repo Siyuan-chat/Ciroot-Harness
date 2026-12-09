@@ -1337,7 +1337,13 @@ CREATE TABLE IF NOT EXISTS model_tasks(id TEXT PRIMARY KEY,run_id TEXT NOT NULL,
         operations=["submit_structured_result"]
         if self._source_task_allowed(run_row,role,typ,runtime):
             operations.append("execute_patent_source")
-        p={"input_refs":payload.get("input_refs",[]),"allowed_operations":operations,**payload}; self.db.execute("INSERT INTO model_tasks VALUES (?,?,?,?,?,?,?,?,?,?,?)",("task-"+uuid.uuid4().hex[:12],run,1,role,typ,json.dumps(p),json.dumps(get_task_schema(role)),"pending",None,None,time.time()));b["reserved_tasks"]+=1;self.db.execute("UPDATE investigations SET budget=?,updated=? WHERE id=?",(json.dumps(b),time.time(),run));self.db.commit()
+        from .skills import get_skill_catalog
+        frozen_payload = dict(payload)
+        frozen_payload.pop("selected_skills", None)
+        selected_skills = get_skill_catalog().selected_for_task(role, json.loads(run_row["spec"]))
+        if selected_skills:
+            frozen_payload["selected_skills"] = selected_skills
+        p={"input_refs":payload.get("input_refs",[]),"allowed_operations":operations,**frozen_payload}; self.db.execute("INSERT INTO model_tasks VALUES (?,?,?,?,?,?,?,?,?,?,?)",("task-"+uuid.uuid4().hex[:12],run,1,role,typ,json.dumps(p,ensure_ascii=False),json.dumps(get_task_schema(role)),"pending",None,None,time.time()));b["reserved_tasks"]+=1;self.db.execute("UPDATE investigations SET budget=?,updated=? WHERE id=?",(json.dumps(b),time.time(),run));self.db.commit()
     def _monitor_context(self,run):
         row=self.db.execute("SELECT monitor_id,cycle_id,profile FROM monitor_runs WHERE run_id=?",(run,)).fetchone()
         return {"monitor_id":row["monitor_id"],"cycle_id":row["cycle_id"],"profile":json.loads(row["profile"])} if row else None
