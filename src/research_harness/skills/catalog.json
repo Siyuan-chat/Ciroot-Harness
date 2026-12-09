@@ -1,0 +1,219 @@
+[
+  {
+    "id": "jp-patent-invention-disclosure",
+    "title": {
+      "zh": "发明挖掘与技术交底",
+      "en": "Invention disclosure",
+      "ja": "発明把握・技術説明"
+    },
+    "description": "从实验记录、研发报告和技术方案整理日本专利发明提案与技术交底，识别课题、解决手段、效果、发明贡献和缺失证据；适用于申请前的发明把握与代理人沟通准备。",
+    "roles": []
+  },
+  {
+    "id": "jp-patent-claim-design",
+    "title": {
+      "zh": "权利要求设计",
+      "en": "Claim design",
+      "ja": "請求項設計"
+    },
+    "description": "为日本专利设计或修改独立项、从属项与下位保护范围，检查必要限定、替代实施方式及最终产品的可检测性；适用于技术交底后的权利要求布局。",
+    "roles": []
+  },
+  {
+    "id": "jp-patent-patentability",
+    "title": {
+      "zh": "新颖性与进步性分析",
+      "en": "Patentability analysis",
+      "ja": "新規性・進歩性検討"
+    },
+    "description": "针对指定请求项开展日本专利先行技术检索与新颖性、进步性分析，制作逐要件对照及证据支持的论证；适用于申请前评估、拒绝理由分析和无效资料研究。",
+    "roles": [
+      "verification"
+    ]
+  },
+  {
+    "id": "jp-patent-specification",
+    "title": {
+      "zh": "说明书起草与检查",
+      "en": "Specification drafting and review",
+      "ja": "明細書作成・点検"
+    },
+    "description": "依据技术交底起草日本专利说明书，或检查请求项、正文、实施例及图表的明确性、支持与可实施性，特别适用于材料、化学和参数发明。",
+    "roles": []
+  },
+  {
+    "id": "jp-patent-experiment-evidence",
+    "title": {
+      "zh": "专利实验与效果证据",
+      "en": "Experimental evidence",
+      "ja": "実験・効果の裏付け"
+    },
+    "description": "为材料和化学专利设计实施例、比较例、数值边界与引例复现实验，审查数据能否支持请求项和效果主张；适用于申请准备和审查中的追加实验规划。",
+    "roles": [
+      "evidence_analysis"
+    ]
+  },
+  {
+    "id": "jp-patent-office-action",
+    "title": {
+      "zh": "拒绝理由应答",
+      "en": "Office-action response",
+      "ja": "拒絶理由への対応"
+    },
+    "description": "分析日本专利拒绝理由通知，逐项制定反驳、补正和补充证据方案并起草意见书；适用于新颖性、进步性及记载要件的审查应答。",
+    "roles": []
+  },
+  {
+    "id": "jp-patent-amendment-review",
+    "title": {
+      "zh": "补正与分案检查",
+      "en": "Amendment review",
+      "ja": "補正・分割の検討"
+    },
+    "description": "审查日本专利补正方案的当初记载依据、新事项风险、范围损失和阶段限制，并比较分案方案；适用于审查中修改请求项及授权路径选择。",
+    "roles": []
+  },
+  {
+    "id": "jp-patent-japanese-polishing",
+    "title": {
+      "zh": "专利日语润色",
+      "en": "Japanese patent language",
+      "ja": "特許日本語の推敲"
+    },
+    "description": "润色日本专利说明书及意见书的日语，消除长句、指代、助词和并列歧义，为翻译准备清楚文本，同时保持技术含义与权利范围。",
+    "roles": [
+      "writing"
+    ]
+  },
+  {
+    "id": "jp-patent-filing-strategy",
+    "title": {
+      "zh": "申请与保密决策",
+      "en": "Filing and secrecy strategy",
+      "ja": "出願・秘匿方針"
+    },
+    "description": "比较日本专利申请、技术保密及公开策略，审查发表和展示会的披露内容，并结合业务需要考虑授权时机；适用于研发成果的保护方式选择。",
+    "roles": []
+  },
+  {
+    "id": "jp-patent-claim-chart",
+    "title": {
+      "zh": "他社专利逐项对照",
+      "en": "Claim chart",
+      "ja": "他社特許の構成要件対比"
+    },
+    "description": "把他社专利的有效请求项与具体产品逐要件对照，整理权利解释、审查经过、技术回避及无效证据方向；适用于自由实施初筛、警告函技术分析和要注意专利跟踪。",
+    "roles": []
+  },
+  {
+    "id": "jp-ip-evidence-preservation",
+    "title": {
+      "zh": "技术证据保全",
+      "en": "Evidence preservation",
+      "ja": "技術証拠の保全"
+    },
+    "description": "整理研发、实施准备、生产销售和技术变更的证据，建立日本先使用权、公知公用及秘密技术管理的证据清单；适用于申请前保密路线和他社专利争议准备。",
+    "roles": []
+  },
+  {
+    "id": "jp-ip-joint-development",
+    "title": {
+      "zh": "共同开发成果归属",
+      "en": "Joint-development IP",
+      "ja": "共同開発成果の帰属"
+    },
+    "description": "检查共同开发、产学合作和NDA中的知识产权安排，整理背景技术、贡献、成果归属、共同申请、实施与发表条款；适用于申请前权利来源和合作协议审阅。",
+    "roles": []
+  },
+  {
+    "id": "patent-search-strategy",
+    "title": {
+      "zh": "专利检索策略",
+      "en": "Patent search strategy",
+      "ja": "特許検索式の設計"
+    },
+    "description": "Generate patent search strategies and J-PlatPat logical search expressions for prior-art searches, R&D theme searches, applicant/inventor searches, keyword searches, and copy-paste-ready query formulas. Use when Codex needs to reduce omissions by planning concepts, synonyms, classifications, fields, date limits, and iterative refinement.",
+    "roles": [
+      "planning",
+      "patent_search"
+    ]
+  },
+  {
+    "id": "patent-publication-reading",
+    "title": {
+      "zh": "专利公报阅读",
+      "en": "Patent publication reading",
+      "ja": "特許公報の読み方"
+    },
+    "description": "Read and summarize patent publications, patent PDFs, claim sets, or patent text by extracting the invention problem, solution means, effect, claim structure, independent/dependent claims, and key technical points. Use when Codex needs to understand a Japanese patent publication or explain what a patent teaches.",
+    "roles": [
+      "evidence_analysis"
+    ]
+  },
+  {
+    "id": "patent-status-history-check",
+    "title": {
+      "zh": "权利状态与审查经过",
+      "en": "Status and prosecution history",
+      "ja": "法的状態・審査経過"
+    },
+    "description": "Check patent legal status, prosecution history, examination documents, cited references, current right holder, annuity/payment status, oppositions, invalidation trials, divisions, and patent family information. Use when Codex needs to know whether a patent is pending, granted, expired, abandoned, transferred, or procedurally risky.",
+    "roles": [
+      "patent_search"
+    ]
+  },
+  {
+    "id": "patent-landscape-research",
+    "title": {
+      "zh": "专利地图与技术趋势",
+      "en": "Patent landscape",
+      "ja": "特許マップ・技術動向"
+    },
+    "description": "Turn patent search results or patent sets into R&D-oriented patent maps showing applicants, timelines, technical problems, solution routes, applications, and strategic implications. Use when Codex needs to analyze competitor/customer trends, development themes, technology opportunities, or patent portfolios.",
+    "roles": [
+      "synthesis"
+    ]
+  },
+  {
+    "id": "patent-risk-screening",
+    "title": {
+      "zh": "他社专利风险初筛",
+      "en": "Patent risk screening",
+      "ja": "他社特許リスクの初期確認"
+    },
+    "description": "Perform an initial third-party patent risk screen for products, processes, R&D plans, manufacturing plans, or competitor patents. Use when Codex needs to identify whether another party's patent may require closer review, design-around, invalidity search, licensing discussion, or legal escalation.",
+    "roles": []
+  },
+  {
+    "id": "mof-ca-patent-judgment",
+    "title": {
+      "zh": "MOF专利判定",
+      "en": "MOF patent judgment",
+      "ja": "MOF特許の判定"
+    },
+    "description": "Review or rejudge Japanese MOF/PCP patent CA/SDI Excel workbooks using prior CA decisions, exact-application precedents, business-overlap criteria, patent evidence, and protected-cell validation. Use when the user asks to find their assigned MOF CA rows, fill 判定 fields, summarize CA judgment standards, or redo a prior MOF patent review. Do not use for unrelated patent landscapes or non-MOF spreadsheets.",
+    "roles": [
+      "business_judgment"
+    ]
+  },
+  {
+    "id": "fill-mof-patent-sdi",
+    "title": {
+      "zh": "MOF监控表填写",
+      "en": "MOF SDI workbook filling",
+      "ja": "MOF SDI表の記入"
+    },
+    "description": "Guide for filling or explaining MOF/PCP patent SDI review workbooks, especially Japanese `.xlsx` sheets with columns such as 判定日, 判定, 重要特許, 特許種別, 用途, HKUST-1, MOF-303, UiO-66, ZIF-8, 組成式, and 備考. Use when Codex needs to match patent PDFs, extract evidence, summarize, review, classify, or fill manual judgment fields in MOF/PCP patent monitoring lists.",
+    "roles": []
+  },
+  {
+    "id": "complete-mof-sdi-review",
+    "title": {
+      "zh": "MOF监控审阅流程",
+      "en": "MOF SDI review workflow",
+      "ja": "MOF SDIレビュー手順"
+    },
+    "description": "Coordinate an assigned MOF/PCP SDI workbook review, PDF matching, evidence extraction, protected-cell updates and validation using user-provided paths and criteria.",
+    "roles": []
+  }
+]

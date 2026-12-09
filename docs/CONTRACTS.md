@@ -250,3 +250,7 @@ max_estimated_cost_usd applies to generation-model cost estimates using configur
 引用解析要求唯一冻结 evidence_id，且 document/version/parse revision/locator 与冻结输入相等；连续引句存在多个位置时进入复核。无解析修订的旧证据必须显式标 legacy，不能用缺失字段冒充新修订。外部章节与主张仍为 draft，引用通过只证明定位关系，下游语义核查与报告门槛继续适用。
 
 JSONL 和 Python 审计钩子属于应用层约束；本机子进程不能被称为对恶意可执行文件的操作系统沙箱。只有受控、锁定的工作进程可以启用。容器的网络隔离另行记录实际宿主验收。实际研究进程验收与合成协议测试分别留存，不以协议测试代替库内部行为检查。
+
+## Bundled patent skill contract (2026-12-09)
+
+`skills.list` exposes the bundled skill IDs, localized titles and resource names. `skills.read` accepts a catalog `skill_id` and optional allowlisted `resource` (default `SKILL.md`); arbitrary paths are rejected. These operations are read-only. Newly created patent ModelTasks persist selected method instructions and content hashes in payload; model API and external agents consume the same frozen instructions. Existing task payloads are not migrated. Skill content cannot change output schemas, evidence authority, permissions or budgets. See [PATENT_SKILLS.md](PATENT_SKILLS.md).

@@ -165,3 +165,5 @@ credential、private original、runtime workspace、model cache は Git に含�
 ## License / Citation
 
 [Apache License 2.0](LICENSE) で公開しています。技術・研究用途で参照する場合は [`CITATION.cff`](CITATION.cff) を利用してください。
+
+特許実務：[20 件の特許スキルと agent 連携](docs/PATENT_SKILLS.md)。

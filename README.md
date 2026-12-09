@@ -212,3 +212,5 @@ If CirootHarness is useful in academic or technical work, please cite the reposi
 ## License
 
 Licensed under the [Apache License 2.0](LICENSE).
+
+Bundled patent methods: [20 patent skills and agent integration](docs/PATENT_SKILLS.md).

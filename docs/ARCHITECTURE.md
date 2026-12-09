@@ -158,3 +158,7 @@ workspace/                  # Git 忽略：raw、db、index、sessions、runs、
 ## D17 采集入口（2026-09-10）
 
 `research_harness.literature` 提供有界 OpenAlex search 和开放全文 download 共用函数，`python -m research_harness.literature` 为薄入口。查询配置与筛选后 manifest 是可交换 JSON；新资料作为 discovery 候选原文保存，未自动导入 baseline 或向量索引。未来 MCP/API 适配器复用这些函数，不另建采集状态机。设计、输入字段和真实案例边界见 [OA_COLLECTION](OA_COLLECTION.md)。
+
+## Packaged patent methods
+
+A package-resource catalog provides 20 patent skills through the existing managed control/MCP service. Task creation chooses bounded guidance from the confirmed research specification and role, freezes it in the existing ModelTask payload, and preserves it in model context receipts. No new task state machine or evidence store is introduced. See [PATENT_SKILLS.md](PATENT_SKILLS.md).
